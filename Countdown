@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impact Team Countdown</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0D47A1, #1976D2);
+        color: #ffffff;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+    }
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+    #timer {
+        font-size: 5rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+    #event {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+</style>
+</head>
+<body>
+
+<h1>Impact Team Countdown</h1>
+<div id="timer">00:00:00:00</div>
+<div id="event">Next Vendor Checkpoint</div>
+
+<script>
+// ===== CONFIGURE YOUR COUNTDOWN DATE/TIME HERE =====
+const countdownDate = new Date("2026-03-01T09:00:00").getTime(); // Example: March 1, 2026 at 9:00 AM
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = countdownDate - now;
+
+    if (distance < 0) {
+        document.getElementById("timer").innerHTML = "EVENT STARTED";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("timer").innerHTML =
+        `${String(days).padStart(2,'0')}:${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+}
+
+// Initialize timer
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
